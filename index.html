@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neumorphism Working Keyboard</title>
+    <link href="./css/style.css" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <form class="wrapper" name="form">
+            <div class="display">
+                <textarea name="textarea" cols="30" rows="10"></textarea>
+            </div>
+            <div class="keys">
+                <input type="button" value="q" onclick="disp(this.value)">
+                <input type="button" value="w" onclick="disp(this.value)">
+                <input type="button" value="e" onclick="disp(this.value)">
+                <input type="button" value="r" onclick="disp(this.value)">
+                <input type="button" value="t" onclick="disp(this.value)">
+                <input type="button" value="y" onclick="disp(this.value)">
+                <input type="button" value="u" onclick="disp(this.value)">
+                <input type="button" value="i" onclick="disp(this.value)">
+                <input type="button" value="o" onclick="disp(this.value)">
+                <input type="button" value="p" onclick="disp(this.value)">
+            </div>
+            <div class="keys">
+                <input type="button" value="a" onclick="disp(this.value)">
+                <input type="button" value="s" onclick="disp(this.value)">
+                <input type="button" value="d" onclick="disp(this.value)">
+                <input type="button" value="f" onclick="disp(this.value)">
+                <input type="button" value="g" onclick="disp(this.value)">
+                <input type="button" value="h" onclick="disp(this.value)">
+                <input type="button" value="j" onclick="disp(this.value)">
+                <input type="button" value="k" onclick="disp(this.value)">
+                <input type="button" value="l" onclick="disp(this.value)">
+            </div>
+            <div class="keys">
+                <input type="button" value="z" onclick="disp(this.value)">
+                <input type="button" value="x" onclick="disp(this.value)">
+                <input type="button" value="c" onclick="disp(this.value)">
+                <input type="button" value="v" onclick="disp(this.value)">
+                <input type="button" value="b" onclick="disp(this.value)">
+                <input type="button" value="n" onclick="disp(this.value)">
+                <input type="button" value="m" onclick="disp(this.value)">
+            </div>
+            <div class="keys">
+                <input type="button" id="space" value="space">
+            </div>
+        </form>
+    </div>
+</body>
+
+<script>
+    const spaceBtn = document.querySelector("#space")
+    const teclas = document.querySelectorAll(".keys input");
+
+    document.addEventListener("keydown", function (e) {
+        const teclaPressionada = e.key.toLowerCase();
+        let espaco = teclas.v
+
+
+        teclas.forEach((tecla) => {
+            let espaco = ""
+
+            if (tecla.value === teclaPressionada) {
+                tecla.focus(); // ativa :focus
+            }
+
+            if (tecla.value === "space") {
+                espaco = tecla.value;
+                espaco.focus();
+            }
+
+        });
+
+    });
+
+
+    function disp(result) {
+        form.textarea.value = form.textarea.value + result
+
+        spaceBtn.onclick = (() => {
+            form.textarea.value += " ";
+        })
+    }
+</script>
+
+</html>
